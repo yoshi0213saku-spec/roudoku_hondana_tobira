@@ -38,7 +38,7 @@
       radial-gradient(ellipse at 50% 0%,#3a2616 0%,#1c120b 70%);
     -webkit-font-smoothing:antialiased;
   }
-  .wrap{max-width:440px;margin:0 auto;padding:44px 18px 48px}
+  .wrap{max-width:440px;margin:0 auto;padding:22px 18px 48px}
 
   .lead{text-align:center;color:#d9c39b;font-size:14px;line-height:2;letter-spacing:.08em}
   .lead p{margin-bottom:12px;opacity:0;animation:fadein 1.6s ease forwards}
@@ -215,6 +215,26 @@
   @keyframes breath{0%,100%{box-shadow:0 0 0 5px rgba(226,191,122,.12),0 4px 12px rgba(0,0,0,.6)}50%{box-shadow:0 0 0 11px rgba(226,191,122,.05),0 0 18px rgba(226,191,122,.35)}}
   .opening .open-btn{opacity:0;pointer-events:none}
 
+  /* ===== 声で聞く ===== */
+  .listen-bar{text-align:center;margin:0 0 30px}
+  .listen{
+    font:inherit;font-size:15px;letter-spacing:.15em;color:var(--gold);
+    background:rgba(40,22,10,.85);border:1px solid var(--gold-dim);border-radius:999px;
+    padding:9px 22px 9px 20px;cursor:pointer;-webkit-tap-highlight-color:transparent;
+    box-shadow:0 3px 8px rgba(0,0,0,.45);
+  }
+  .listen .ic{display:inline-block;width:1.3em}
+  .listen.on{background:var(--gold-dim);color:#2a1a0f}
+  .listen-msg{display:block;margin-top:8px;font-size:12px;color:#a8916b;min-height:1em}
+  /* 聞いているあいだは、読んでいるところを明るくする */
+  .listening .verse p{animation:none;opacity:.35;transition:opacity .6s,text-shadow .6s}
+  .listening .verse p.now{opacity:1;text-shadow:0 1px 1px rgba(0,0,0,.75),0 0 10px rgba(255,220,150,.55)}
+  .sign,.card,.open-btn{transition:box-shadow .6s,border-color .6s,transform .6s}
+  .sign.now{box-shadow:inset 0 0 0 4px #6a4120,inset 0 0 0 5px rgba(226,191,122,.9),0 0 22px rgba(255,214,150,.55)}
+  .listening .card{opacity:.6;transition:opacity .6s,box-shadow .6s,border-color .6s}
+  .listening .card.now{opacity:1;border-color:var(--gold);box-shadow:0 0 16px rgba(255,214,150,.35),0 3px 8px rgba(0,0,0,.4)}
+  .open-btn.now{animation:none;box-shadow:0 0 0 8px rgba(226,191,122,.25),0 0 26px rgba(255,214,150,.7)}
+
   .fade{position:fixed;inset:0;background:#120b06;opacity:0;pointer-events:none;transition:opacity .6s;z-index:50}
   .leaving .fade{opacity:1}
 
@@ -247,6 +267,11 @@
 <body>
 <div class="wrap" id="page">
 
+
+  <div class="listen-bar">
+    <button class="listen" id="listenBtn" type="button"><span class="ic">♪</span>声で聞く</button>
+    <span class="listen-msg" id="listenMsg"></span>
+  </div>
 
   <div class="cabinet">
     <div class="crown">
@@ -351,10 +376,76 @@
     a.addEventListener("click", function(e){ e.preventDefault(); enterShelf(a.dataset.row); });
   });
 
+  /* ===== 声で聞く =====
+     audio フォルダの tobira_01.mp3 〜 tobira_09.mp3 を順に流し、
+     読んでいるところ（扉の言葉・紹介札）を明るくします。 */
+  var PARTS = [
+    { file:"tobira_01.mp3", el:function(){ return [document.querySelector(".sign")]; } },
+    { file:"tobira_02.mp3", el:function(){ return verseLine(1); } },
+    { file:"tobira_03.mp3", el:function(){ return verseLine(2); } },
+    { file:"tobira_04.mp3", el:function(){ return verseLine(3); } },
+    { file:"tobira_05.mp3", el:function(){ return [].slice.call(document.querySelectorAll(".verse p.by")); } },
+    { file:"tobira_06.mp3", el:function(){ return [document.querySelectorAll(".card")[0]]; } },
+    { file:"tobira_07.mp3", el:function(){ return [document.querySelectorAll(".card")[1]]; } },
+    { file:"tobira_08.mp3", el:function(){ return [document.querySelectorAll(".card")[2]]; } },
+    { file:"tobira_09.mp3", el:function(){ return [document.getElementById("openBtn")]; } }
+  ];
+  function verseLine(n){ return [].slice.call(document.querySelectorAll(".verse p:nth-child(" + n + ")")); }
+
+  var audio = new Audio();
+  audio.preload = "auto";
+  var idx = -1, playing = false, played = 0;
+  var btn = document.getElementById("listenBtn"), msg = document.getElementById("listenMsg");
+
+  function clearNow(){ [].forEach.call(document.querySelectorAll(".now"), function(e){ e.classList.remove("now"); }); }
+  function showPart(i){
+    clearNow();
+    var els = PARTS[i].el().filter(Boolean);
+    els.forEach(function(e){ e.classList.add("now"); });
+    var t = els[0]; if(!t) return;
+    // 扉の中の言葉なら扉ごと、紹介札ならその札が見えるように動かす
+    var target = t.closest(".cabinet") ? document.querySelector(".inside") : t;
+    var r = target.getBoundingClientRect();
+    if(r.top < 0 || r.bottom > window.innerHeight)
+      target.scrollIntoView({ block:"center", behavior:"smooth" });
+  }
+  function playPart(i){
+    if(!playing) return;
+    if(i >= PARTS.length){ stopListen(played ? "" : "音声はまだ入っていません"); return; }
+    idx = i;
+    showPart(i);
+    audio.src = "audio/" + PARTS[i].file;
+    var p = audio.play();
+    if(p && p.catch) p.catch(function(){});
+  }
+  audio.addEventListener("playing", function(){ played++; });
+  audio.addEventListener("ended", function(){ setTimeout(function(){ playPart(idx + 1); }, 450); });
+  audio.addEventListener("error", function(){ if(playing) playPart(idx + 1); }); // 入っていない音声は飛ばす
+
+  function startListen(){
+    playing = true; played = 0;
+    page.classList.add("listening");
+    btn.classList.add("on");
+    btn.innerHTML = '<span class="ic">■</span>とめる';
+    msg.textContent = "";
+    playPart(0);
+  }
+  function stopListen(text){
+    playing = false;
+    audio.pause();
+    clearNow();
+    page.classList.remove("listening");
+    btn.classList.remove("on");
+    btn.innerHTML = '<span class="ic">♪</span>声で聞く';
+    msg.textContent = text || "";
+  }
+  btn.addEventListener("click", function(){ playing ? stopListen() : startListen(); });
+
   // 本棚から「戻る」で帰ってきたとき、扉を閉じた状態に戻す
   window.addEventListener("pageshow", function(){
     busy = false;
     page.classList.remove("opening","leaving");
+    if(playing) stopListen();
   });
 </script>
 </body>
