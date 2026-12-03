@@ -35,7 +35,7 @@
   .lead p:nth-child(3){animation-delay:2.4s}
   @keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
   @media (prefers-reduced-motion:reduce){.lead p{animation:none;opacity:1}}
-  .author{text-align:center;color:var(--gold);font-size:16px;letter-spacing:.3em;margin:10px 0 22px}
+  .author{text-align:center;color:var(--gold);font-size:16px;letter-spacing:.3em;margin:6px 0 30px}
 
   /* ===== 本棚（外枠） ===== */
   .cabinet{position:relative;margin:0 auto}
@@ -78,14 +78,14 @@
 
   /* ===== 扉の奥（本棚がのぞく） ===== */
   .inside{
-    position:relative;height:420px;overflow:hidden;
+    position:relative;height:460px;overflow:hidden;
     background:linear-gradient(#24160c,#3a2414);
     box-shadow:inset 0 0 30px rgba(0,0,0,.8);
     perspective:1100px;
   }
-  .row{position:absolute;left:0;right:0;height:140px;display:flex;align-items:flex-end;justify-content:center;gap:3px;padding:0 14px}
+  .row{position:absolute;left:0;right:0;height:153px;display:flex;align-items:flex-end;justify-content:center;gap:3px;padding:0 14px}
   .row::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:12px;background:linear-gradient(#a06a38,#6b4423);box-shadow:0 4px 6px rgba(0,0,0,.5)}
-  .row:nth-child(1){top:0}.row:nth-child(2){top:140px}.row:nth-child(3){top:280px}
+  .row:nth-child(1){top:0}.row:nth-child(2){top:153px}.row:nth-child(3){top:306px}
   .spine{width:30px;border-radius:2px;box-shadow:inset -3px 0 4px rgba(0,0,0,.35),inset 2px 0 2px rgba(255,255,255,.12)}
   .inside .glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(255,214,150,.0),rgba(0,0,0,0));transition:background 1.2s}
   .opening .inside .glow{background:radial-gradient(ellipse at 50% 40%,rgba(255,214,150,.28),rgba(0,0,0,0) 70%)}
@@ -121,9 +121,36 @@
       #8f5d31;
     box-shadow:inset 1px 1px 0 rgba(255,255,255,.18),inset -2px -2px 3px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.35);
   }
+  /* 上の大きな鏡板（言葉を彫った板） */
+  .face{
+    position:absolute;top:16px;height:242px;border-radius:3px;overflow:hidden;
+    background:
+      linear-gradient(135deg,rgba(255,255,255,.08),rgba(0,0,0,.12)),
+      repeating-linear-gradient(91deg,rgba(0,0,0,.06) 0 2px,transparent 2px 9px),
+      #8a5a30;
+    box-shadow:inset 2px 2px 4px rgba(0,0,0,.5),inset -2px -2px 2px rgba(255,255,255,.12),0 0 0 3px #7e4f28,0 0 0 4px rgba(0,0,0,.3);
+  }
+  .door.l .face{left:14px;right:0;border-radius:3px 0 0 3px}
+  .door.r .face{left:0;right:14px;border-radius:0 3px 3px 0}
+  /* 左右の扉にまたがって一つの文に見えるよう、同じ文を半分ずつ見せる */
+  .verse{
+    position:absolute;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;gap:12px;
+    text-align:center;white-space:nowrap;
+    font-size:min(13.5px,3.6vw);line-height:1.8;letter-spacing:.06em;
+    color:#f0d49a;
+    text-shadow:0 1px 1px rgba(0,0,0,.75),0 0 1px rgba(60,30,10,.6);
+  }
+  /* 左右の板を合わせた幅にして、合わせ目を中心にそろえる */
+  .door.l .verse{left:0;width:200%}
+  .door.r .verse{right:0;width:200%}
+  .verse p{opacity:0;animation:fadein 1.6s ease forwards}
+  .verse p:nth-child(2){animation-delay:1.2s}
+  .verse p:nth-child(3){animation-delay:2.4s}
+  @media (prefers-reduced-motion:reduce){.verse p{animation:none;opacity:1}}
+
   /* 下の鏡板（楕円の彫りと丸いつまみ） */
   .lower{
-    position:absolute;left:14px;right:14px;bottom:16px;height:96px;border-radius:3px;
+    position:absolute;left:14px;right:14px;bottom:16px;height:92px;border-radius:3px;
     background:linear-gradient(135deg,#8a5a30,#734721);
     box-shadow:inset 2px 2px 3px rgba(0,0,0,.45),inset -2px -2px 2px rgba(255,255,255,.12),0 0 0 3px #7e4f28,0 0 0 4px rgba(0,0,0,.3);
   }
@@ -162,11 +189,11 @@
 
   /* 取っ手の「ひらく」 */
   .open-btn{
-    position:absolute;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);
-    width:92px;height:92px;border-radius:50%;
+    position:absolute;z-index:5;left:50%;top:302px;transform:translate(-50%,-50%);
+    width:76px;height:76px;border-radius:50%;
     border:2px solid var(--gold);color:var(--gold);
     background:radial-gradient(circle,rgba(60,35,15,.92),rgba(40,22,10,.92));
-    font:inherit;font-size:20px;letter-spacing:.2em;padding-left:.2em;
+    font:inherit;font-size:17px;letter-spacing:.2em;padding-left:.2em;
     cursor:pointer;-webkit-tap-highlight-color:transparent;
     box-shadow:0 0 0 5px rgba(226,191,122,.15),0 4px 12px rgba(0,0,0,.6);
     animation:breath 2.6s ease-in-out infinite;
@@ -208,11 +235,6 @@
 <body>
 <div class="wrap" id="page">
 
-  <div class="lead">
-    <p>江戸から昭和へ、<br>ふるさとの暮らしをたどる朗読の本棚です。</p>
-    <p>むかしのふるさとの声が、<br>この本棚にしまってあります。</p>
-    <p>忘れられかけた村の話を、<br>次の世代へ声でつなぎます。</p>
-  </div>
   <p class="author">作　中島義健</p>
 
   <div class="cabinet">
@@ -249,8 +271,8 @@
         </div>
         <div class="glow"></div>
 
-        <div class="door l"><div class="grid"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div><div class="lower"><span class="knob"></span></div><span class="handle"></span></div>
-        <div class="door r"><div class="grid"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div><div class="lower"><span class="knob"></span></div><span class="handle"></span></div>
+        <div class="door l"><div class="face"><div class="verse"><p>江戸から昭和へ、<br>ふるさとの暮らしをたどる朗読の本棚です。</p><p>むかしのふるさとの声が、<br>この本棚にしまってあります。</p><p>忘れられかけた村の話を、<br>次の世代へ声でつなぎます。</p></div></div><div class="lower"><span class="knob"></span></div></div>
+        <div class="door r"><div class="face" aria-hidden="true"><div class="verse"><p>江戸から昭和へ、<br>ふるさとの暮らしをたどる朗読の本棚です。</p><p>むかしのふるさとの声が、<br>この本棚にしまってあります。</p><p>忘れられかけた村の話を、<br>次の世代へ声でつなぎます。</p></div></div><div class="lower"><span class="knob"></span></div></div>
 
         <button class="open-btn" id="openBtn" aria-label="扉をひらいて本棚へ入る">ひらく<small>本棚へ</small></button>
       </div>
