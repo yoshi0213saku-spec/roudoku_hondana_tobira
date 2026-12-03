@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>朗読帖の本棚 ― 入口</title>
+<meta name="description" content="南佐久の谷とふるさとの物語を、朗読で。朗読帖の本棚の入口です。">
+<style>
+  /* ▼ 本棚ページの場所（ここだけ変えれば行き先が変わります） */
+  :root{
+    --wood-dark:#2a1a0f;
+    --wood:#6b4423;
+    --wood-mid:#8a5a30;
+    --wood-light:#b07a45;
+    --gold:#e2bf7a;
+    --gold-dim:#c9a35f;
+    --ink:#f3e6cc;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#1c120b}
+  body{
+    font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","Noto Serif CJK JP",serif;
+    color:var(--ink);
+    min-height:100vh;
+    background:
+      repeating-linear-gradient(90deg,rgba(255,255,255,.015) 0 2px,transparent 2px 7px),
+      radial-gradient(ellipse at 50% 0%,#3a2616 0%,#1c120b 70%);
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:440px;margin:0 auto;padding:28px 18px 48px}
+
+  .lead{text-align:center;color:#d9c39b;font-size:14px;line-height:2;letter-spacing:.08em}
+  .lead p{margin-bottom:12px;opacity:0;animation:fadein 1.6s ease forwards}
+  .lead p:nth-child(2){animation-delay:1.2s}
+  .lead p:nth-child(3){animation-delay:2.4s}
+  @keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.lead p{animation:none;opacity:1}}
+  .author{text-align:center;color:var(--gold);font-size:16px;letter-spacing:.3em;margin:10px 0 22px}
+
+  /* ===== 本棚（外枠） ===== */
+  .cabinet{position:relative;margin:0 auto}
+  .crown{
+    position:relative;z-index:3;
+    margin:0 -6px;padding:26px 14px 14px;
+    background:linear-gradient(#9a6436,#7a4c27 60%,#5f3a1d);
+    border-radius:10px 10px 4px 4px;
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.18),0 6px 10px rgba(0,0,0,.45);
+  }
+  .crown::before{ /* 上の丸い飾り */
+    content:"";position:absolute;left:50%;top:-18px;transform:translateX(-50%);
+    width:120px;height:30px;border-radius:60px 60px 0 0;
+    background:linear-gradient(#a56c3b,#8a5a30);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.2);
+  }
+  .sign{
+    position:relative;text-align:center;padding:10px 8px 12px;
+    background:linear-gradient(#7d4f29,#6a4120);
+    border:2px solid var(--gold-dim);border-radius:6px;
+    box-shadow:inset 0 0 0 4px #6a4120,inset 0 0 0 5px rgba(226,191,122,.5),inset 0 4px 10px rgba(0,0,0,.4);
+  }
+  .sign small{display:block;font-size:12px;color:var(--gold);letter-spacing:.3em}
+  .sign h1{font-size:26px;font-weight:700;color:var(--gold);letter-spacing:.18em;
+    text-shadow:0 1px 0 #3b220f,0 0 8px rgba(226,191,122,.25)}
+  .sign .orn{position:absolute;top:50%;transform:translateY(-50%);color:var(--gold);font-size:18px}
+  .sign .orn.l{left:10px}.sign .orn.r{right:10px}
+
+  .body{
+    position:relative;z-index:2;
+    padding:12px 12px 14px;
+    background:linear-gradient(90deg,#5a3619,#7a4c27 8%,#7a4c27 92%,#5a3619);
+    box-shadow:0 10px 20px rgba(0,0,0,.5);
+  }
+  .base{
+    height:22px;margin:0 -6px;border-radius:0 0 6px 6px;
+    background:linear-gradient(#8a5a30,#5f3a1d);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.15),0 8px 14px rgba(0,0,0,.5);
+  }
+
+  /* ===== 扉の奥（本棚がのぞく） ===== */
+  .inside{
+    position:relative;height:420px;overflow:hidden;
+    background:linear-gradient(#24160c,#3a2414);
+    box-shadow:inset 0 0 30px rgba(0,0,0,.8);
+    perspective:1100px;
+  }
+  .row{position:absolute;left:0;right:0;height:140px;display:flex;align-items:flex-end;justify-content:center;gap:3px;padding:0 14px}
+  .row::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:12px;background:linear-gradient(#a06a38,#6b4423);box-shadow:0 4px 6px rgba(0,0,0,.5)}
+  .row:nth-child(1){top:0}.row:nth-child(2){top:140px}.row:nth-child(3){top:280px}
+  .spine{width:30px;border-radius:2px;box-shadow:inset -3px 0 4px rgba(0,0,0,.35),inset 2px 0 2px rgba(255,255,255,.12)}
+  .inside .glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(255,214,150,.0),rgba(0,0,0,0));transition:background 1.2s}
+  .opening .inside .glow{background:radial-gradient(ellipse at 50% 40%,rgba(255,214,150,.28),rgba(0,0,0,0) 70%)}
+
+  /* ===== 扉 ===== */
+  .door{
+    position:absolute;top:0;bottom:0;width:50%;
+    background:
+      repeating-linear-gradient(92deg,rgba(0,0,0,.06) 0 3px,transparent 3px 11px),
+      linear-gradient(90deg,#7e4f28,#94602f 50%,#7e4f28);
+    transition:transform 1.3s cubic-bezier(.55,.05,.3,1);
+    backface-visibility:hidden;
+    box-shadow:inset 0 0 0 2px #5a3619;
+  }
+  .door.l{left:0;transform-origin:left center;border-right:1px solid #3a220f}
+  .door.r{right:0;transform-origin:right center;border-left:1px solid #3a220f}
+  .opening .door.l{transform:rotateY(-108deg)}
+  .opening .door.r{transform:rotateY(108deg)}
+  /* 上の格子（もとはガラス → 木板） */
+  .grid{
+    position:absolute;left:14px;right:14px;top:16px;height:272px;
+    display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(6,1fr);gap:7px;
+    padding:7px;border-radius:2px;
+    background:#6a4120; /* 格子の桟 */
+    box-shadow:inset 2px 2px 4px rgba(0,0,0,.55),inset -1px -1px 2px rgba(255,255,255,.1),0 0 0 3px #7e4f28,0 0 0 4px rgba(0,0,0,.3);
+  }
+  .grid b{
+    display:block;border-radius:1px;
+    background:
+      linear-gradient(135deg,rgba(255,255,255,.10),rgba(0,0,0,.10)),
+      repeating-linear-gradient(88deg,rgba(0,0,0,.07) 0 2px,transparent 2px 6px),
+      #8f5d31;
+    box-shadow:inset 1px 1px 0 rgba(255,255,255,.18),inset -2px -2px 3px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.35);
+  }
+  /* 下の鏡板（楕円の彫りと丸いつまみ） */
+  .lower{
+    position:absolute;left:14px;right:14px;bottom:16px;height:96px;border-radius:3px;
+    background:linear-gradient(135deg,#8a5a30,#734721);
+    box-shadow:inset 2px 2px 3px rgba(0,0,0,.45),inset -2px -2px 2px rgba(255,255,255,.12),0 0 0 3px #7e4f28,0 0 0 4px rgba(0,0,0,.3);
+  }
+  .lower::before{ /* 楕円の彫り */
+    content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:62%;height:58%;border-radius:50%;
+    box-shadow:inset 2px 2px 3px rgba(0,0,0,.45),inset -1px -1px 2px rgba(255,255,255,.15),0 0 0 3px rgba(0,0,0,.08);
+  }
+  .knob{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:22px;height:22px;border-radius:50%;
+    background:radial-gradient(circle at 38% 35%,#b47a45,#6b4020 70%);
+    box-shadow:0 3px 4px rgba(0,0,0,.6),inset 0 -2px 2px rgba(0,0,0,.3);
+  }
+  /* 合わせ目の小さな金具 */
+  .handle{
+    position:absolute;top:286px;width:7px;height:30px;border-radius:3px;
+    background:linear-gradient(90deg,#8d6a2c,#f0cf86 45%,#a8843c);
+    box-shadow:0 2px 3px rgba(0,0,0,.6);
+  }
+  .door.l .handle{right:4px}.door.r .handle{left:4px}
+
+  /* 冠（コーニス）の中央飾り・脇柱・脚 */
+  .body::before,.body::after{ /* 脇柱の溝 */
+    content:"";position:absolute;top:10px;bottom:10px;width:6px;z-index:1;
+    background:repeating-linear-gradient(90deg,rgba(0,0,0,.35) 0 1px,transparent 1px 3px);
+    opacity:.7;
+  }
+  .body::before{left:3px}.body::after{right:3px}
+  .feet{display:flex;justify-content:space-between;padding:0 10px}
+  .feet i{
+    display:block;width:22px;height:18px;
+    background:linear-gradient(90deg,#5a3619,#8a5a30 50%,#5a3619);
+    clip-path:polygon(0 0,100% 0,85% 45%,70% 100%,30% 100%,15% 45%);
+  }
+
+  /* 取っ手の「ひらく」 */
+  .open-btn{
+    position:absolute;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:92px;height:92px;border-radius:50%;
+    border:2px solid var(--gold);color:var(--gold);
+    background:radial-gradient(circle,rgba(60,35,15,.92),rgba(40,22,10,.92));
+    font:inherit;font-size:20px;letter-spacing:.2em;padding-left:.2em;
+    cursor:pointer;-webkit-tap-highlight-color:transparent;
+    box-shadow:0 0 0 5px rgba(226,191,122,.15),0 4px 12px rgba(0,0,0,.6);
+    animation:breath 2.6s ease-in-out infinite;
+    transition:opacity .4s;
+  }
+  .open-btn small{display:block;font-size:10px;letter-spacing:.1em;margin-top:2px;color:#d9c39b}
+  @keyframes breath{0%,100%{box-shadow:0 0 0 5px rgba(226,191,122,.12),0 4px 12px rgba(0,0,0,.6)}50%{box-shadow:0 0 0 11px rgba(226,191,122,.05),0 0 18px rgba(226,191,122,.35)}}
+  .opening .open-btn{opacity:0;pointer-events:none}
+
+  .fade{position:fixed;inset:0;background:#120b06;opacity:0;pointer-events:none;transition:opacity .6s;z-index:50}
+  .leaving .fade{opacity:1}
+
+  /* ===== シリーズ紹介 ===== */
+  .series-head{text-align:center;margin:34px 0 14px;color:var(--gold);font-size:15px;letter-spacing:.3em}
+  .series-head::before,.series-head::after{content:"―";margin:0 .6em;color:var(--gold-dim)}
+  .series{display:grid;gap:12px}
+  .card{
+    display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);
+    padding:12px 14px;border-radius:6px;
+    background:linear-gradient(#4a2e17,#3a2312);
+    border:1px solid rgba(226,191,122,.35);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 3px 8px rgba(0,0,0,.4);
+  }
+  .card:active{transform:translateY(1px)}
+  .card .mini{display:flex;gap:2px;align-items:flex-end;flex:none}
+  .card .mini i{display:block;width:7px;border-radius:1px}
+  .card .txt{flex:1}
+  .card .tag{display:inline-block;font-size:12px;color:#2a1a0f;background:var(--gold-dim);padding:1px 8px;border-radius:2px;letter-spacing:.1em;margin-bottom:4px}
+  .card p{font-size:13px;line-height:1.7;color:#dcc8a3}
+  .card .go{color:var(--gold);font-size:18px}
+
+  .foot{text-align:center;margin-top:30px;font-size:12px;color:#a8916b;line-height:1.9}
+
+  @media (prefers-reduced-motion:reduce){
+    .door{transition:none}.open-btn{animation:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap" id="page">
+
+  <div class="lead">
+    <p>江戸から昭和へ、<br>ふるさとの暮らしをたどる朗読の本棚です。</p>
+    <p>むかしのふるさとの声が、<br>この本棚にしまってあります。</p>
+    <p>忘れられかけた村の話を、<br>次の世代へ声でつなぎます。</p>
+  </div>
+  <p class="author">作　中島義健</p>
+
+  <div class="cabinet">
+    <div class="crown">
+      <div class="sign">
+        <span class="orn l">❦</span>
+        <small>朗読集</small>
+        <h1>朗読帖の本棚</h1>
+        <span class="orn r">❦</span>
+      </div>
+    </div>
+
+    <div class="body">
+      <div class="inside">
+        <div class="row">
+          <span class="spine" style="height:118px;background:#4f6585"></span>
+          <span class="spine" style="height:122px;background:#b8642e"></span>
+          <span class="spine" style="height:120px;background:#9a6a48"></span>
+          <span class="spine" style="height:118px;background:#7c5a8c"></span>
+          <span class="spine" style="height:121px;background:#3d5e6e"></span>
+        </div>
+        <div class="row">
+          <span class="spine" style="height:112px;background:#5e5585"></span>
+          <span class="spine" style="height:116px;background:#3f6656"></span>
+          <span class="spine" style="height:114px;background:#2f4d6e"></span>
+        </div>
+        <div class="row">
+          <span class="spine" style="height:116px;background:#8c3f36"></span>
+          <span class="spine" style="height:120px;background:#5a7a4a"></span>
+          <span class="spine" style="height:118px;background:#a07b3a"></span>
+          <span class="spine" style="height:115px;background:#6b4f7a"></span>
+          <span class="spine" style="height:119px;background:#7a6040"></span>
+          <span class="spine" style="height:117px;background:#c08a8a"></span>
+        </div>
+        <div class="glow"></div>
+
+        <div class="door l"><div class="grid"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div><div class="lower"><span class="knob"></span></div><span class="handle"></span></div>
+        <div class="door r"><div class="grid"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div><div class="lower"><span class="knob"></span></div><span class="handle"></span></div>
+
+        <button class="open-btn" id="openBtn" aria-label="扉をひらいて本棚へ入る">ひらく<small>本棚へ</small></button>
+      </div>
+    </div>
+    <div class="base"></div>
+    <div class="feet"><i></i><i></i></div>
+  </div>
+
+  <h2 class="series-head">ならんでいる本</h2>
+  <div class="series">
+    <a class="card" href="#" data-row="tani">
+      <span class="mini"><i style="height:30px;background:#4f6585"></i><i style="height:32px;background:#b8642e"></i><i style="height:31px;background:#9a6a48"></i><i style="height:30px;background:#7c5a8c"></i><i style="height:32px;background:#3d5e6e"></i></span>
+      <span class="txt"><span class="tag">谷シリーズ</span>
+        <p>江戸の街道から明治の学校、小海線の汽笛まで。谷に生きた人びとの五つの物語。</p></span>
+      <span class="go">›</span>
+    </a>
+    <a class="card" href="#" data-row="jyougenji">
+      <span class="mini"><i style="height:30px;background:#5e5585"></i><i style="height:32px;background:#3f6656"></i><i style="height:31px;background:#2f4d6e"></i></span>
+      <span class="txt"><span class="tag">常源寺ものがたりシリーズ</span>
+        <p>寺のはじまり、相木市兵衛の生涯、そして寺を守りついだ人びと。</p></span>
+      <span class="go">›</span>
+    </a>
+    <a class="card" href="#" data-row="furusato">
+      <span class="mini"><i style="height:30px;background:#8c3f36"></i><i style="height:32px;background:#5a7a4a"></i><i style="height:31px;background:#a07b3a"></i><i style="height:30px;background:#6b4f7a"></i><i style="height:32px;background:#7a6040"></i></span>
+      <span class="txt"><span class="tag">ふるさとシリーズ</span>
+        <p>村の人びと、畑と種、ばあちゃんの言い伝え。少し前の懐かしいふるさとの話。</p></span>
+      <span class="go">›</span>
+    </a>
+  </div>
+
+  <p class="foot">本を取り出すと、本文を読みながら朗読を聞けます。<br>イヤホンでのご利用がおすすめです。</p>
+</div>
+
+<div class="fade"></div>
+
+<script>
+  // ▼ 本棚ページの場所
+  var SHELF_URL = "https://yoshi0213saku-spec.github.io/roudoku_riaru_hondana/";
+
+  var page = document.body;
+  var busy = false;
+
+  function enterShelf(row){
+    if(busy) return; busy = true;
+    var url = SHELF_URL + (row ? "#" + row : "");
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if(reduce){ location.href = url; return; }
+    var inside = document.querySelector(".inside");
+    var r = inside.getBoundingClientRect();
+    // 扉が画面に見えていなければ、まず扉までスクロール
+    var delay = 0;
+    if(r.top < 0 || r.bottom > window.innerHeight){
+      window.scrollTo({top: window.scrollY + r.top - 80, behavior:"smooth"});
+      delay = 500;
+    }
+    setTimeout(function(){
+      page.classList.add("opening");
+      setTimeout(function(){ page.classList.add("leaving"); }, 1300);
+      setTimeout(function(){ location.href = url; }, 1850);
+    }, delay);
+  }
+
+  document.getElementById("openBtn").addEventListener("click", function(){ enterShelf(""); });
+  document.querySelectorAll(".card").forEach(function(a){
+    a.addEventListener("click", function(e){ e.preventDefault(); enterShelf(a.dataset.row); });
+  });
+
+  // 本棚から「戻る」で帰ってきたとき、扉を閉じた状態に戻す
+  window.addEventListener("pageshow", function(){
+    busy = false;
+    page.classList.remove("opening","leaving");
+  });
+</script>
+</body>
+</html>
