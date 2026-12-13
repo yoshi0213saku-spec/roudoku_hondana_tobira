@@ -95,7 +95,7 @@
     perspective:1100px;
   }
   /* ===== 扉の奥：リアル本棚と同じ並び ===== */
-  .ishelf{position:absolute;inset:0;display:flex;flex-direction:column}
+  .ishelf{--n:3;position:absolute;inset:0;display:flex;flex-direction:column}
   .ibay{position:relative;flex:1;display:flex;align-items:flex-end;justify-content:center;gap:2px;padding:0 10px;
     background:var(--gh) 0 0/600px 120px,linear-gradient(180deg,#2c190c,#3d2414 40%,#46291a);
     box-shadow:inset 0 14px 16px -10px rgba(0,0,0,.85),inset 10px 0 12px -10px rgba(0,0,0,.75),inset -10px 0 12px -10px rgba(0,0,0,.75)}
@@ -104,7 +104,7 @@
     box-shadow:0 5px 7px -3px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,228,185,.55),inset 0 -2px 0 rgba(0,0,0,.3)}
   .iplate{position:absolute;left:10px;top:5px;z-index:2;font-size:8px;letter-spacing:.15em;color:#f3e2c2;padding:1px 6px;border-radius:2px;
     background:linear-gradient(180deg,#8c5a2b,#6a411c);box-shadow:inset 0 1px 0 rgba(255,222,175,.35),0 1px 2px rgba(0,0,0,.6)}
-  .isp{flex:none;width:calc(var(--w) * .5px);height:113px;border-radius:2px 2px 1px 1px;display:flex;flex-direction:column;align-items:center;
+  .isp{flex:none;width:calc(var(--w) * var(--s,.5) * 1px);height:calc((460px - var(--n,3) * 11px) / var(--n,3) - 29px);border-radius:2px 2px 1px 1px;display:flex;flex-direction:column;align-items:center;
     background:
       linear-gradient(90deg,rgba(0,0,0,.45) 0%,rgba(255,255,255,.10) 14%,rgba(255,255,255,.18) 30%,rgba(255,255,255,0) 52%,rgba(0,0,0,.18) 82%,rgba(0,0,0,.5) 100%),
       repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),var(--c);
@@ -445,6 +445,59 @@
     msg.textContent = text || "";
   }
   btn.addEventListener("click", function(){ playing ? stopListen() : startListen(); });
+
+  /* ===== 扉の奥の本棚を、リアル本棚のページから読みこんで並べる =====
+     同じ github.io の中なので、リアル本棚に本を増やせば、扉の奥にも自動で並びます。
+     読みこめなかったときは、このページに書いてある並びのまま表示します。 */
+  (function(){
+    var K = ["一","二","三","四","五","六","七","八","九","十","十一","十二","十三","十四","十五"];
+    function esc(t){ return String(t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+    function pick(src, name){
+      var i = src.indexOf("const " + name + " = ["); if(i < 0) return null;
+      var j = src.indexOf("\n];", i); if(j < 0) return null;
+      try { return (new Function("return " + src.slice(src.indexOf("[", i), j + 2)))(); } catch(e){ return null; }
+    }
+    function pickLine(src, name){
+      var m = src.match(new RegExp("const " + name + " = (\\[.*?\\]);"));
+      if(!m) return null;
+      try { return (new Function("return " + m[1]))(); } catch(e){ return null; }
+    }
+    function spine(b, n){
+      var sp = b.spine || [b.title], side = (b.sr === "tani" || b.sr === "jou") && sp.length > 1, t;
+      t = side ? esc(sp[0]) + "<small>" + esc(sp[1]) + "</small>" : esc(sp.join(""));
+      var long = !side && sp.join("").length > 8;
+      return '<span class="isp" style="--c:' + b.c + ';--g:' + b.g + ';--w:' + (b.w || 52) + '"><i class="bd"></i><b class="tt"' +
+        (long ? ' style="font-size:7.5px;letter-spacing:0"' : '') + '>' + t + '</b><i class="bd b"></i><em>' + (K[n] || "") + '</em></span>';
+    }
+    function fit(){
+      [].forEach.call(document.querySelectorAll(".ibay"), function(bay){
+        var need = 0;
+        [].forEach.call(bay.querySelectorAll(".isp"), function(e){ need += (parseFloat(e.style.getPropertyValue("--w")) || 52) * .5 + 2; });
+        var room = bay.clientWidth - 20 - 10;
+        bay.style.setProperty("--s", need > room ? (.5 * room / need).toFixed(3) : .5);
+      });
+    }
+    fetch(SHELF_URL, { cache:"no-cache" }).then(function(r){ return r.ok ? r.text() : Promise.reject(); }).then(function(src){
+      var books = pick(src, "BOOKS"), series = pickLine(src, "SERIES");
+      if(!books || !books.length) return;
+      if(!series) series = [["tani","谷シリーズ"],["jou","常源寺ものがたりシリーズ"],["furu","ふるさとシリーズ"]];
+      var html = "";
+      series.forEach(function(s){
+        var list = books.filter(function(b){ return b.sr === s[0]; });
+        if(!list.length) return;
+        html += '<div class="ibay"><span class="iplate">' + esc(s[1]) + '</span>' + list.map(spine).join("") + '<span class="ibe"></span></div><div class="iboard"></div>';
+        // 紹介札の小さな背表紙も、本当の冊数と色にそろえる
+        var mini = document.querySelector('.card[data-row="sr-' + s[0] + '"] .mini');
+        if(mini) mini.innerHTML = list.slice(0, 10).map(function(b, n){ return '<i style="height:' + (30 + (n % 3)) + 'px;background:' + b.c + '"></i>'; }).join("");
+      });
+      if(!html) return;
+      var shelf = document.querySelector(".ishelf");
+      shelf.innerHTML = html;
+      shelf.style.setProperty("--n", shelf.querySelectorAll(".ibay").length);
+      fit();
+    }).catch(function(){ fit(); });
+    window.addEventListener("resize", fit);
+  })();
 
   // 本棚から「戻る」で帰ってきたとき、扉を閉じた状態に戻す
   window.addEventListener("pageshow", function(){
