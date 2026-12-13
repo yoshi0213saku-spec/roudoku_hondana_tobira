@@ -94,10 +94,28 @@
     box-shadow:inset 0 0 30px rgba(0,0,0,.8);
     perspective:1100px;
   }
-  .row{position:absolute;left:0;right:0;height:153px;display:flex;align-items:flex-end;justify-content:center;gap:3px;padding:0 14px}
-  .row::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:12px;background:linear-gradient(#a06a38,#6b4423);box-shadow:0 4px 6px rgba(0,0,0,.5)}
-  .row:nth-child(1){top:0}.row:nth-child(2){top:153px}.row:nth-child(3){top:306px}
-  .spine{width:30px;border-radius:2px;box-shadow:inset -3px 0 4px rgba(0,0,0,.35),inset 2px 0 2px rgba(255,255,255,.12)}
+  /* ===== 扉の奥：リアル本棚と同じ並び ===== */
+  .ishelf{position:absolute;inset:0;display:flex;flex-direction:column}
+  .ibay{position:relative;flex:1;display:flex;align-items:flex-end;justify-content:center;gap:2px;padding:0 10px;
+    background:var(--gh) 0 0/600px 120px,linear-gradient(180deg,#2c190c,#3d2414 40%,#46291a);
+    box-shadow:inset 0 14px 16px -10px rgba(0,0,0,.85),inset 10px 0 12px -10px rgba(0,0,0,.75),inset -10px 0 12px -10px rgba(0,0,0,.75)}
+  .iboard{position:relative;z-index:1;flex:none;height:11px;
+    background:var(--gh) 0 0/600px 120px,linear-gradient(180deg,#d29a60 0%,#b07842 22%,#8c5a2b 70%,#6a411c 100%);
+    box-shadow:0 5px 7px -3px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,228,185,.55),inset 0 -2px 0 rgba(0,0,0,.3)}
+  .iplate{position:absolute;left:10px;top:5px;z-index:2;font-size:8px;letter-spacing:.15em;color:#f3e2c2;padding:1px 6px;border-radius:2px;
+    background:linear-gradient(180deg,#8c5a2b,#6a411c);box-shadow:inset 0 1px 0 rgba(255,222,175,.35),0 1px 2px rgba(0,0,0,.6)}
+  .isp{flex:none;width:calc(var(--w) * .5px);height:113px;border-radius:2px 2px 1px 1px;display:flex;flex-direction:column;align-items:center;
+    background:
+      linear-gradient(90deg,rgba(0,0,0,.45) 0%,rgba(255,255,255,.10) 14%,rgba(255,255,255,.18) 30%,rgba(255,255,255,0) 52%,rgba(0,0,0,.18) 82%,rgba(0,0,0,.5) 100%),
+      repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),var(--c);
+    box-shadow:0 0 0 1px rgba(0,0,0,.45),1px 0 2px rgba(0,0,0,.45)}
+  .isp .bd{flex:none;display:block;width:100%;height:3px;margin-top:4px;border-top:1px solid var(--g);border-bottom:1px solid var(--g);opacity:.9}
+  .isp .bd.b{margin-top:auto;margin-bottom:0}
+  .isp .tt{margin-top:8px;writing-mode:vertical-rl;font-weight:800;font-size:8.5px;letter-spacing:.1em;line-height:1.1;color:var(--g);
+    text-shadow:0 1px 1px rgba(0,0,0,.6);white-space:nowrap;overflow:hidden;min-height:0;flex:0 1 auto;display:flex;gap:2px}
+  .isp .tt small{font-size:.55em;font-weight:700;opacity:.9;padding-top:2.2em}
+  .isp em{flex:none;font-style:normal;font-weight:700;font-size:7px;color:var(--g);padding:2px 0 4px}
+  .ibe{flex:none;width:7px;height:60px;border-radius:1px 1px 0 0;background:linear-gradient(90deg,#3c3f44,#8c9097 45%,#4a4d52);box-shadow:1px 0 2px rgba(0,0,0,.6)}
   .inside .glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(255,214,150,.0),rgba(0,0,0,0));transition:background 1.2s}
   .opening .inside .glow{background:radial-gradient(ellipse at 50% 40%,rgba(255,214,150,.28),rgba(0,0,0,0) 70%)}
 
@@ -285,26 +303,7 @@
 
     <div class="body">
       <div class="inside">
-        <div class="row">
-          <span class="spine" style="height:118px;background:#4f6585"></span>
-          <span class="spine" style="height:122px;background:#b8642e"></span>
-          <span class="spine" style="height:120px;background:#9a6a48"></span>
-          <span class="spine" style="height:118px;background:#7c5a8c"></span>
-          <span class="spine" style="height:121px;background:#3d5e6e"></span>
-        </div>
-        <div class="row">
-          <span class="spine" style="height:112px;background:#5e5585"></span>
-          <span class="spine" style="height:116px;background:#3f6656"></span>
-          <span class="spine" style="height:114px;background:#2f4d6e"></span>
-        </div>
-        <div class="row">
-          <span class="spine" style="height:116px;background:#8c3f36"></span>
-          <span class="spine" style="height:120px;background:#5a7a4a"></span>
-          <span class="spine" style="height:118px;background:#a07b3a"></span>
-          <span class="spine" style="height:115px;background:#6b4f7a"></span>
-          <span class="spine" style="height:119px;background:#7a6040"></span>
-          <span class="spine" style="height:117px;background:#c08a8a"></span>
-        </div>
+        <div class="ishelf"><div class="ibay"><span class="iplate">谷シリーズ</span><span class="isp" style="--c:#5f7086;--g:#fbf1dc;--w:52"><i class="bd"></i><b class="tt">谷の道しるべ<small>甲州から谷へ街道ものがたり</small></b><i class="bd b"></i><em>一</em></span><span class="isp" style="--c:#b5652a;--g:#fbecd2;--w:52"><i class="bd"></i><b class="tt">谷の割付状<small>天保の名主ものがたり</small></b><i class="bd b"></i><em>二</em></span><span class="isp" style="--c:#8a5a3a;--g:#fbecd2;--w:52"><i class="bd"></i><b class="tt">谷を発つ日<small>谷から甲州へ街道ものがたり</small></b><i class="bd b"></i><em>三</em></span><span class="isp" style="--c:#74507a;--g:#fbecd2;--w:52"><i class="bd"></i><b class="tt">谷の学び舎<small>明治の村の学校ものがたり</small></b><i class="bd b"></i><em>四</em></span><span class="isp" style="--c:#3e5664;--g:#f6ecdc;--w:54"><i class="bd"></i><b class="tt">谷に汽笛<small>小海線ものがたり</small></b><i class="bd b"></i><em>五</em></span><span class="ibe"></span></div><div class="iboard"></div><div class="ibay"><span class="iplate">常源寺ものがたりシリーズ</span><span class="isp" style="--c:#5b5172;--g:#f2d2a6;--w:54"><i class="bd"></i><b class="tt">鐘のひびき<small>常源寺ものがたり</small></b><i class="bd b"></i><em>一</em></span><span class="isp" style="--c:#3e5a52;--g:#f3e6c8;--w:54"><i class="bd"></i><b class="tt">市兵衛の谷<small>常源寺ものがたり</small></b><i class="bd b"></i><em>二</em></span><span class="isp" style="--c:#2f3b58;--g:#f3e6c8;--w:54"><i class="bd"></i><b class="tt">ともしびをつぐ<small>常源寺ものがたり</small></b><i class="bd b"></i><em>三</em></span><span class="ibe"></span></div><div class="iboard"></div><div class="ibay"><span class="iplate">ふるさとシリーズ</span><span class="isp" style="--c:#3f546d;--g:#f1e2b8;--w:52"><i class="bd"></i><b class="tt">ふるさと朗読帖</b><i class="bd b"></i><em>一</em></span><span class="isp" style="--c:#4a4652;--g:#efb27a;--w:47"><i class="bd"></i><b class="tt">歴史をたどる道</b><i class="bd b"></i><em>二</em></span><span class="isp" style="--c:#4f7a52;--g:#f6ecd2;--w:48"><i class="bd"></i><b class="tt">ふるさとの人びと</b><i class="bd b"></i><em>三</em></span><span class="isp" style="--c:#7a5a3a;--g:#f3dca6;--w:48"><i class="bd"></i><b class="tt">種をつなぐ人びと</b><i class="bd b"></i><em>四</em></span><span class="isp" style="--c:#5d6290;--g:#f6ecd6;--w:52"><i class="bd"></i><b class="tt" style="font-size:7.5px;letter-spacing:0">ばあちゃんの畑ことば</b><i class="bd b"></i><em>五</em></span><span class="ibe"></span></div><div class="iboard"></div></div>
         <div class="glow"></div>
 
         <div class="door l"><div class="face"><div class="verse"><p>江戸から昭和へ、<br>ふるさとの暮らしをたどる朗読の本棚です。</p><p>むかしのふるさとの声が、<br>この本棚にしまってあります。</p><p>忘れられかけた村の話を、<br>次の世代へ声でつなぎます。</p><p class="by">作　中島義健</p></div></div><div class="lower"><span class="knob"></span></div></div>
@@ -320,19 +319,19 @@
   <h2 class="series-head">ならんでいる本</h2>
   <div class="series">
     <a class="card" href="#" data-row="sr-tani">
-      <span class="mini"><i style="height:30px;background:#4f6585"></i><i style="height:32px;background:#b8642e"></i><i style="height:31px;background:#9a6a48"></i><i style="height:30px;background:#7c5a8c"></i><i style="height:32px;background:#3d5e6e"></i></span>
+      <span class="mini"><i style="height:30px;background:#5f7086"></i><i style="height:32px;background:#b5652a"></i><i style="height:31px;background:#8a5a3a"></i><i style="height:30px;background:#74507a"></i><i style="height:32px;background:#3e5664"></i></span>
       <span class="txt"><span class="tag">谷シリーズ</span>
         <p>江戸の街道から明治の学校、小海線の汽笛まで。谷に生きた人びとの五つの物語。</p></span>
       <span class="go">›</span>
     </a>
     <a class="card" href="#" data-row="sr-jou">
-      <span class="mini"><i style="height:30px;background:#5e5585"></i><i style="height:32px;background:#3f6656"></i><i style="height:31px;background:#2f4d6e"></i></span>
+      <span class="mini"><i style="height:30px;background:#5b5172"></i><i style="height:32px;background:#3e5a52"></i><i style="height:31px;background:#2f3b58"></i></span>
       <span class="txt"><span class="tag">常源寺ものがたりシリーズ</span>
         <p>寺のはじまり、相木市兵衛の生涯、そして寺を守りついだ人びと。</p></span>
       <span class="go">›</span>
     </a>
     <a class="card" href="#" data-row="sr-furu">
-      <span class="mini"><i style="height:30px;background:#8c3f36"></i><i style="height:32px;background:#5a7a4a"></i><i style="height:31px;background:#a07b3a"></i><i style="height:30px;background:#6b4f7a"></i><i style="height:32px;background:#7a6040"></i></span>
+      <span class="mini"><i style="height:30px;background:#3f546d"></i><i style="height:32px;background:#4a4652"></i><i style="height:31px;background:#4f7a52"></i><i style="height:30px;background:#7a5a3a"></i><i style="height:32px;background:#5d6290"></i></span>
       <span class="txt"><span class="tag">ふるさとシリーズ</span>
         <p>村の人びと、畑と種、ばあちゃんの言い伝え。少し前の懐かしいふるさとの話。</p></span>
       <span class="go">›</span>
@@ -345,6 +344,12 @@
 <div class="fade"></div>
 
 <script>
+  /* 木目（リアル本棚と同じ作り方） */
+  (function(){
+    var svg=function(w,h,fx,fy,seed){return "<svg xmlns='http://www.w3.org/2000/svg' width='"+w+"' height='"+h+"'><filter id='f' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='"+fx+" "+fy+"' numOctaves='4' seed='"+seed+"' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.24  0 0 0 0 0.13  0 0 0 0 0.05  0 0 0 1.6 -0.55'/></filter><rect width='100%' height='100%' filter='url(#f)'/></svg>";};
+    var u=function(x){return 'url("data:image/svg+xml,'+encodeURIComponent(x)+'")';};
+    document.documentElement.style.setProperty("--gh",u(svg(600,120,0.0035,0.11,7)));
+  })();
   // ▼ 本棚ページの場所
   var SHELF_URL = "https://yoshi0213saku-spec.github.io/roudoku_riaru_hondana/";
 
